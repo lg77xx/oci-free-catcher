@@ -12,6 +12,11 @@ Forked from [oci-arm-catcher](https://github.com/deeplabua/oci-arm-catcher)
 (MIT, original copyright retained), which hunts A1.Flex only. This fork adds
 E2.1.Micro, multi-instance (`COUNT`), and webhook notifications.
 
+It works — two free E2.1.Micro instances caught in San Jose, notification sent
+to Feishu the moment the second one landed:
+
+![Feishu notification: two instances created, with console links](assets/notify-feishu.png)
+
 ---
 
 ## Quick start
@@ -193,6 +198,10 @@ retry token, and still waits the full interval first — a win never turns into
 a burst. `LimitExceeded` **after** at least one win is a normal finish (you
 have everything the quota allows); before any win it's an error (quota was
 already full when you started).
+
+End result with `COUNT=2` — both free micros, Running, in the free tier:
+
+![OCI console: e2-micro and e2-micro-2, both Always Free and Running](assets/console-instances.png)
 
 ### Multi-AD rotation (A1.Flex only)
 
